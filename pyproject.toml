@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "threadline-rag"
+version = "0.1.0"
+description = "Project briefings from live GitHub and Jira evidence, with memory and a trace you can inspect."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "mcp>=1.12,<2",
+  "psycopg[binary]>=3.2,<4",
+  "pydantic-settings>=2.8,<3", "httpx>=0.28,<1",
+  "opentelemetry-sdk>=1.30,<2", "opentelemetry-exporter-otlp-proto-http>=1.30,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2", "ruff>=0.11,<1"]
+
+[project.scripts]
+threadline = "threadline.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/threadline"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+

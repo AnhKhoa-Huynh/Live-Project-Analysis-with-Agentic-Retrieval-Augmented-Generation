@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: threadline
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.lock && pip install --no-deps .
+    startCommand: uvicorn threadline.app:create_app --factory --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.7
+      - key: THREADLINE_ENV
+        value: production
+      - key: THREADLINE_SOURCE
+        value: github
+      - key: THREADLINE_GITHUB_REPO
+        value: fastapi/fastapi
+      - key: THREADLINE_PROJECT
+        value: GH
+      - key: THREADLINE_MODEL_MODE
+        value: llm
+      - key: THREADLINE_MODEL
+        value: gemini-2.5-flash-lite
+      - key: THREADLINE_MODEL_BASE_URL
+        value: https://generativelanguage.googleapis.com/v1beta/openai/
+      - key: THREADLINE_REQUESTS_PER_HOUR
+        value: 12
+      - key: MODEL_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: THREADLINE_PUBLIC_ORIGIN
+        sync: false
+      - key: THREADLINE_ALLOWED_HOSTS
+        sync: false
+      - key: THREADLINE_AUTH_USERNAME
+        value: owner
+      - key: THREADLINE_AUTH_PASSWORD
+        generateValue: true

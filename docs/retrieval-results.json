@@ -1,0 +1,198 @@
+{
+  "dataset": "24 authored questions / 15 fictional issues",
+  "k": 3,
+  "scope": "Candidate ranking only; not end-to-end LLM accuracy",
+  "methods": {
+    "recency_only": {
+      "recall_at_3": 0.3333,
+      "mrr_at_3": 0.2222,
+      "latency_p50_ms": 0.003,
+      "latency_p95_ms": 0.005,
+      "misses": [
+        {
+          "question": "What is holding up the billing migration?",
+          "retrieved": [
+            "ORBIT-106",
+            "ORBIT-207",
+            "ORBIT-104"
+          ],
+          "expected": [
+            "ORBIT-102"
+          ]
+        },
+        {
+          "question": "Which issue owns the vendor data contract?",
+          "retrieved": [
+            "ORBIT-106",
+            "ORBIT-207",
+            "ORBIT-104"
+          ],
+          "expected": [
+            "ORBIT-105"
+          ]
+        },
+        {
+          "question": "Was the reporting queue migration completed?",
+          "retrieved": [
+            "ORBIT-106",
+            "ORBIT-207",
+            "ORBIT-104"
+          ],
+          "expected": [
+            "ORBIT-101"
+          ]
+        },
+        {
+          "question": "Why was the first release narrowed to UK accounts?",
+          "retrieved": [
+            "ORBIT-106",
+            "ORBIT-207",
+            "ORBIT-104"
+          ],
+          "expected": [
+            "ORBIT-103"
+          ]
+        },
+        {
+          "question": "Are tax identifiers missing from the billing export?",
+          "retrieved": [
+            "ORBIT-106",
+            "ORBIT-207",
+            "ORBIT-104"
+          ],
+          "expected": [
+            "ORBIT-102"
+          ]
+        },
+        {
+          "question": "Has legal review of the export contract finished?",
+          "retrieved": [
+            "ORBIT-106",
+            "ORBIT-207",
+            "ORBIT-104"
+          ],
+          "expected": [
+            "ORBIT-105"
+          ]
+        },
+        {
+          "question": "What happened to the old reporting worker?",
+          "retrieved": [
+            "ORBIT-106",
+            "ORBIT-207",
+            "ORBIT-104"
+          ],
+          "expected": [
+            "ORBIT-101"
+          ]
+        },
+        {
+          "question": "When will EU account rollout happen?",
+          "retrieved": [
+            "ORBIT-106",
+            "ORBIT-207",
+            "ORBIT-104"
+          ],
+          "expected": [
+            "ORBIT-103"
+          ]
+        },
+        {
+          "question": "Has the vendor committed to an export delivery date?",
+          "retrieved": [
+            "ORBIT-106",
+            "ORBIT-207",
+            "ORBIT-104"
+          ],
+          "expected": [
+            "ORBIT-102"
+          ]
+        },
+        {
+          "question": "Where is the daily export delivery time being agreed?",
+          "retrieved": [
+            "ORBIT-106",
+            "ORBIT-207",
+            "ORBIT-104"
+          ],
+          "expected": [
+            "ORBIT-105"
+          ]
+        },
+        {
+          "question": "Did load tests meet the 15-minute reporting target?",
+          "retrieved": [
+            "ORBIT-106",
+            "ORBIT-207",
+            "ORBIT-104"
+          ],
+          "expected": [
+            "ORBIT-101"
+          ]
+        },
+        {
+          "question": "What regional test coverage is missing for address validation?",
+          "retrieved": [
+            "ORBIT-106",
+            "ORBIT-207",
+            "ORBIT-104"
+          ],
+          "expected": [
+            "ORBIT-103"
+          ]
+        },
+        {
+          "question": "Why is the billing due date unscheduled?",
+          "retrieved": [
+            "ORBIT-106",
+            "ORBIT-207",
+            "ORBIT-104"
+          ],
+          "expected": [
+            "ORBIT-102"
+          ]
+        },
+        {
+          "question": "What does the contract need to say about tax identifiers?",
+          "retrieved": [
+            "ORBIT-106",
+            "ORBIT-207",
+            "ORBIT-104"
+          ],
+          "expected": [
+            "ORBIT-105"
+          ]
+        },
+        {
+          "question": "Is the new queue live?",
+          "retrieved": [
+            "ORBIT-106",
+            "ORBIT-207",
+            "ORBIT-104"
+          ],
+          "expected": [
+            "ORBIT-101"
+          ]
+        },
+        {
+          "question": "Which markets are included in the first release?",
+          "retrieved": [
+            "ORBIT-106",
+            "ORBIT-207",
+            "ORBIT-104"
+          ],
+          "expected": [
+            "ORBIT-103"
+          ]
+        }
+      ]
+    },
+    "bm25_with_recency_fallback": {
+      "recall_at_3": 1.0,
+      "mrr_at_3": 1.0,
+      "latency_p50_ms": 0.253,
+      "latency_p95_ms": 0.477,
+      "misses": []
+    }
+  }
+}

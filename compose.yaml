@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - threadline-data:/app/.threadline
+    environment:
+      THREADLINE_SOURCE: ${THREADLINE_SOURCE:-github}
+      THREADLINE_MODEL_MODE: ${THREADLINE_MODEL_MODE:-extractive}
+      THREADLINE_PROJECT: ${THREADLINE_PROJECT:-GH}
+      MODEL_API_KEY: ${MODEL_API_KEY:-}
+      THREADLINE_GITHUB_REPO: ${THREADLINE_GITHUB_REPO:-fastapi/fastapi}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      THREADLINE_MODEL: ${THREADLINE_MODEL:-gemini-2.5-flash-lite}
+      THREADLINE_MODEL_BASE_URL: ${THREADLINE_MODEL_BASE_URL:-https://generativelanguage.googleapis.com/v1beta/openai/}
+      JIRA_BASE_URL: ${JIRA_BASE_URL:-}
+      JIRA_EMAIL: ${JIRA_EMAIL:-}
+      JIRA_API_TOKEN: ${JIRA_API_TOKEN:-}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+volumes:
+  threadline-data:
+

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101714">
+  <title>Threadline — Project briefings</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/simple.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Threadline home">Threadline</a>
+    
+    <div class="workspace"><div><strong id="project-name">Project</strong><small>Project workspace</small></div></div>
+    <nav aria-label="Main navigation">
+      <button class="nav active" data-view="briefing">Briefing</button>
+      <button class="nav" data-view="memory">Saved notes <span id="memory-count" class="count">0</span></button>
+      <button class="nav" data-view="history">Run history</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="connection"><i></i><span id="source-status">Connecting</span></div><p>Read-only source access</p><span class="version">Version 0.1</span></div>
+  </aside>
+  <main>
+    <header class="topbar"><div><span class="breadcrumb">Workspace</span><span class="slash">/</span><span id="view-title">Briefing</span></div><span class="mode-pill" id="mode-label">Loading</span></header>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section id="briefing-view" class="view">
+      <div class="page-heading"><div><h1>Project briefing</h1><p>Review project changes, current risks, and their sources.</p></div></div>
+      <form id="question-form" class="composer">
+        <label for="question">Question</label>
+        <textarea id="question" maxlength="2000" required minlength="3" rows="2">Summarize what changed in this project this quarter and flag the major risks.</textarea>
+        <div class="composer-footer"><div class="dates"><label>From<input id="since" type="date" required></label><span>→</span><label>Through<input id="until" type="date" required></label></div><button id="run-button" class="primary" type="submit">Run briefing</button></div>
+      </form>
+      <div class="source-strip"><span><i class="dot"></i><span id="source-caption">Read-only source</span></span><span>Dates filter change history · risks use current state</span></div>
+      <div id="loading" class="loading" role="status" hidden><span class="spinner"></span><div><strong>Running briefing…</strong><p>Reading issues and checking citations.</p></div><span id="elapsed">0s</span></div>
+      <div id="empty-state" class="empty-state"><p>No briefing yet. Submit a question to get started.</p></div>
+      <section id="result" hidden>
+        <div class="result-heading"><div><h2 id="result-title">Results</h2></div><button id="export-button" class="subtle">Download JSON</button></div>
+        <div id="run-stats" class="stats"></div>
+        <div class="result-layout"><div><div id="answer"></div><div id="gaps" class="gaps" hidden></div><section id="evidence-panel" class="evidence-panel"><h3>Source snapshots <span id="evidence-count"></span></h3><p class="small muted">What the source said when this run was made. Open a finding’s citation to inspect its quote.</p><div id="evidence"></div></section></div><aside class="trace-panel"><div class="trace-title"><h3>Request trace</h3></div><p class="small muted">Tool calls and results for this run.</p><div id="trace"></div><div id="memory-used" class="memory-used"></div></aside></div>
+      </section>
+    </section>
+    <section id="memory-view" class="view" hidden>
+      <div class="page-heading"><div><h1>Saved notes</h1><p>Save preferences or project context for future questions.</p></div></div>
+      <div class="memory-layout"><form id="memory-form" class="card"><h2>Add a note</h2><label for="memory-key">Name<input id="memory-key" placeholder="briefing style" required maxlength="60" pattern="[a-zA-Z0-9 _-]+"></label><label for="memory-text">Note<textarea id="memory-text" placeholder="Keep my briefings short and put blockers first." required minlength="3" maxlength="500" rows="4"></textarea></label><div class="form-row"><label>Type<select id="memory-kind"><option value="preference">Preference</option><option value="project_note">Project note</option></select></label><label>Keep for<select id="memory-lifetime"><option value="long_term">90 days</option><option value="session">This session · 2 hours</option></select></label></div><button class="primary" type="submit">Save note</button><p class="small muted">Saving the same name and lifetime replaces the old note. Notes guide answers in model mode.</p></form><div><h2 class="section-title">Saved notes</h2><div id="memories"></div><p class="small muted">Up to 50 notes per project. Eight can be recalled in a run. Expired notes are removed automatically.</p><button id="new-session" class="subtle">New session</button></div></div>
+    </section>
+    <section id="history-view" class="view" hidden><div class="page-heading"><div><h1>Run history</h1><p>Reopen a briefing with the evidence available at the time.</p></div><button id="clear-runs" class="subtle">Clear run history</button></div><div id="history-list"></div><p class="small muted">The latest 100 runs are kept for up to 7 days. This list shows the most recent 20.</p></section>
+    
+  </main>
+</body>
+</html>
