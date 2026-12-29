@@ -23,7 +23,7 @@ GitHub public reads work without a token but have a low shared-IP quota. If nece
 - Save a note, restart the Render service, and confirm the note and run remain available.
 - Delete the note and clear run history after the check if they are no longer useful.
 
-Record the actual service URL and results only after these checks pass. No public deployment is asserted by this document.
+Record the service URL and verification results after these checks pass.
 
 ## Operating limits
 

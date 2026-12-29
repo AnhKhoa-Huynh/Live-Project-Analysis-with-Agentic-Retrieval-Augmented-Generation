@@ -2,7 +2,7 @@
 
 A small workspace for answering questions about a live GitHub repository or Jira project. Ask what changed, follow the citations back to the source, and inspect the tool calls that produced the answer.
 
-The default source is [FastAPI's public repository](https://github.com/fastapi/fastapi). Issues, pull requests and timeline events are fetched on each run through a read-only MCP server. The application does not serve fictional project data.
+The default source is [FastAPI's public repository](https://github.com/fastapi/fastapi). Issues, pull requests and timeline events are fetched on each run through a read-only MCP server.
 
 ## What it does
 
@@ -48,7 +48,7 @@ Change `THREADLINE_GITHUB_REPO` to another public `owner/repo`. An optional read
 
 Production requires a live source, a model key, PostgreSQL, an exact HTTPS origin and a strong owner password. The UI, API and saved runs are password protected. This is a single-owner workspace, not a multi-user SaaS app. Share the repository publicly; keep the workspace password private.
 
-Free hosting sleeps when idle, and provider quotas can interrupt requests. PostgreSQL preserves notes and run history across app restarts. SQLite is used only for local development. Cloud deployment and a live model run still require connected accounts and secrets; configuration files alone are not evidence of a working deployment.
+Free hosting sleeps when idle, and provider quotas can interrupt requests. PostgreSQL preserves notes and run history across app restarts. SQLite is used only for local development. Configure connected accounts and secrets to run the cloud deployment with a live model.
 
 ## Design
 
@@ -76,7 +76,7 @@ python evals/evaluate.py --check --output evaluation.json
 
 Tests cover the MCP subprocess, changed source records, dependency follow-up, invalid citations, malformed model responses, access control, quota persistence, GitHub/Jira boundaries and memory expiry. CI includes PostgreSQL restart and concurrent quota tests. Locally, that test needs a disposable `TEST_DATABASE_URL` and otherwise reports a skip.
 
-Small fictional fixtures remain **only in automated tests and regression evaluations**. They make edge cases reproducible; they are not displayed as real project activity. The retrieval evaluation measures ranking on authored examples, not live answer accuracy. See [evaluation notes](docs/evaluation.md) and [live connection verification](docs/live-verification.md).
+Automated regression tests use a separate fixture corpus; the retrieval benchmark measures ranking on authored examples. See [evaluation notes](docs/evaluation.md) and [live connection verification](docs/live-verification.md).
 
 ## Limits
 

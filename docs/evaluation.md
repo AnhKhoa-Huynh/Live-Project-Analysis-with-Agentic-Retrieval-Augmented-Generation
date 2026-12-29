@@ -1,6 +1,6 @@
 # What is measured
 
-Run the reproducible checks with:
+Run the checks with:
 
 ```bash
 pytest -q
@@ -23,7 +23,7 @@ Tests exercise freshness after a source mutation, dependency retrieval outside t
 
 The source-instruction tests verify structural boundaries: source text cannot add a tool or write memory. They use the deterministic path. They **do not** establish an LLM prompt-injection resistance rate. The scripted model test verifies the orchestration contract and rejected output, not model intelligence.
 
-Live model calls and private Jira have not been benchmarked. Provider unit tests substitute HTTP responses. GitHub has a separate [live transport check](live-verification.md). Fictional data is restricted to automated tests and this regression evaluation; it is not an application mode for users.
+Live model calls and private Jira have not been benchmarked. Provider unit tests substitute HTTP responses. GitHub has a separate [live transport check](live-verification.md).
 
 ## An honest next evaluation
 
