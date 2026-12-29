@@ -1,0 +1,33 @@
+method,case,question,expected,retrieved,recall,mrr,ranking_ms
+recency,1,Which change adds automatic HEAD handling for GET routes?,['GH-17052'],"['GH-17061', 'GH-17023', 'GH-17060']",0.0,0,0.004624947905540466
+recency,2,Can a read endpoint also respond with headers but no body?,['GH-17052'],"['GH-17061', 'GH-17023', 'GH-17060']",0.0,0,0.002334010787308216
+recency,3,Where was FastMCP integration added?,['GH-17036'],"['GH-17061', 'GH-17023', 'GH-17060']",0.0,0,0.001750071533024311
+recency,4,Which update exposes the app to Model Context Protocol tools?,['GH-17036'],"['GH-17061', 'GH-17023', 'GH-17060']",0.0,0,0.0015409896150231361
+recency,5,Which change fixes content length on a 205 response?,['GH-17054'],"['GH-17061', 'GH-17023', 'GH-17060']",0.0,0,0.0014579854905605316
+recency,6,What addresses reset-content response sizing?,['GH-17054'],"['GH-17061', 'GH-17023', 'GH-17060']",0.0,0,0.001374981366097927
+recency,7,Which records discuss router subclass match caching?,"['GH-17039', 'GH-17040']","['GH-17061', 'GH-17023', 'GH-17060']",0.0,0,0.001459033228456974
+recency,8,Why repeat route matching for inherited routers?,"['GH-17039', 'GH-17040']","['GH-17061', 'GH-17023', 'GH-17060']",0.0,0,0.001374981366097927
+recency,9,Which change repairs the README installation guide link?,['GH-17050'],"['GH-17061', 'GH-17023', 'GH-17060']",0.0,0,0.0014170072972774506
+recency,10,Where is the broken setup documentation hyperlink addressed?,['GH-17050'],"['GH-17061', 'GH-17023', 'GH-17060']",0.0,0,0.0014579854905605316
+recency,11,Which release prepares version 0.170.2?,['GH-17059'],"['GH-17061', 'GH-17023', 'GH-17060']",0.0,0,0.001500011421740055
+recency,12,Which change fixes malformed Accept headers returning 500?,['GH-17021'],"['GH-17061', 'GH-17023', 'GH-17060']",0.0,0,0.0014579854905605316
+recency,13,What handles whitespace in OpenTelemetry environment variables?,['GH-17028'],"['GH-17061', 'GH-17023', 'GH-17060']",0.0,0,0.0014579854905605316
+recency,14,Which change fixes collections.abc streaming return annotations?,['GH-17058'],"['GH-17061', 'GH-17023', 'GH-17060']",0.0,0,0.0014579854905605316
+recency,15,What was the private production outage cost in pounds?,[],"['GH-17061', 'GH-17023', 'GH-17060']",,,0.0014170072972774506
+recency,16,Who approved the confidential payroll increase?,[],"['GH-17061', 'GH-17023', 'GH-17060']",,,0.001458916813135147
+bm25,1,Which change adds automatic HEAD handling for GET routes?,['GH-17052'],"['GH-17052', 'GH-17023', 'GH-17051']",1.0,1.0,0.7874589646235108
+bm25,2,Can a read endpoint also respond with headers but no body?,['GH-17052'],"['GH-17036', 'GH-17035', 'GH-17061']",0.0,0,0.37049991078674793
+bm25,3,Where was FastMCP integration added?,['GH-17036'],"['GH-17036', 'GH-17061', 'GH-17023']",1.0,1.0,0.2861670218408108
+bm25,4,Which update exposes the app to Model Context Protocol tools?,['GH-17036'],"['GH-17020', 'GH-17036', 'GH-17061']",1.0,0.5,0.2751660067588091
+bm25,5,Which change fixes content length on a 205 response?,['GH-17054'],"['GH-17054', 'GH-17021', 'GH-17035']",1.0,1.0,0.2620830200612545
+bm25,6,What addresses reset-content response sizing?,['GH-17054'],"['GH-17054', 'GH-17061', 'GH-17023']",1.0,1.0,0.24683400988578796
+bm25,7,Which records discuss router subclass match caching?,"['GH-17039', 'GH-17040']","['GH-17040', 'GH-17039', 'GH-17061']",1.0,1.0,0.2465000143274665
+bm25,8,Why repeat route matching for inherited routers?,"['GH-17039', 'GH-17040']","['GH-17051', 'GH-17052', 'GH-17040']",0.5,0.3333333333333333,0.24291593581438065
+bm25,9,Which change repairs the README installation guide link?,['GH-17050'],"['GH-17050', 'GH-17061', 'GH-17020']",1.0,1.0,0.24383398704230785
+bm25,10,Where is the broken setup documentation hyperlink addressed?,['GH-17050'],"['GH-17045', 'GH-17050', 'GH-17035']",1.0,0.5,0.25162496604025364
+bm25,11,Which release prepares version 0.170.2?,['GH-17059'],"['GH-17059', 'GH-17053', 'GH-17056']",1.0,1.0,0.2441250253468752
+bm25,12,Which change fixes malformed Accept headers returning 500?,['GH-17021'],"['GH-17021', 'GH-17060', 'GH-17061']",1.0,1.0,0.23674999829381704
+bm25,13,What handles whitespace in OpenTelemetry environment variables?,['GH-17028'],"['GH-17028', 'GH-17061', 'GH-17045']",1.0,1.0,0.25279202964156866
+bm25,14,Which change fixes collections.abc streaming return annotations?,['GH-17058'],"['GH-17058', 'GH-17061', 'GH-17023']",1.0,1.0,0.2352080773562193
+bm25,15,What was the private production outage cost in pounds?,[],"['GH-17061', 'GH-17020', 'GH-17045']",,,0.23979193065315485
+bm25,16,Who approved the confidential payroll increase?,[],"['GH-17061', 'GH-17020', 'GH-17023']",,,0.22883398924022913
