@@ -139,3 +139,24 @@ def test_adf_nested_blocks_and_empty_values():
         == "First\nSecond"
     )
     assert adf_text(None) == ""
+
+
+@pytest.mark.parametrize("source_kind", ["jira", "github"])
+async def test_injected_http_client_is_not_recreated_or_closed(source_kind, monkeypatch, tmp_path):
+    from threadline.github_source import GitHubSource
+
+    async with httpx.AsyncClient(
+        base_url="https://example.invalid",
+        transport=httpx.MockTransport(lambda request: httpx.Response(200, json={"ok": True})),
+    ) as client:
+
+        def unexpected_client(*args, **kwargs):
+            raise AssertionError("An injected client should not require an owned client")
+
+        monkeypatch.setattr(httpx, "AsyncClient", unexpected_client)
+        config = jira_settings(tmp_path)
+        if source_kind == "jira":
+            assert await JiraSource(config, client).request("/issue", {}) == {"ok": True}
+        else:
+            assert await GitHubSource(config, client).request("/issue", {}) == ({"ok": True}, False)
+        assert not client.is_closed

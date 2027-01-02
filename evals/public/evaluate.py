@@ -65,18 +65,18 @@ def main():
         "snapshot_sha256": hashlib.sha256(snapshot.read_bytes()).hexdigest(),
         "questions_sha256": hashlib.sha256(question_file.read_bytes()).hexdigest(),
         "scope": (
-                 'Ranking only, title/status metadata, no LLM. Authored after inspecting '
-                 'public titles; frozen before scoring, no tuning. Not an independent '
-                 'benchmark.'
+            "Ranking only, title/status metadata, no LLM. Authored after inspecting "
+            "public titles; frozen before scoring, no tuning. Not an independent "
+            "benchmark."
         ),
         "candidates": len(issues),
         "questions": len(questions),
         "k": 3,
         "unanswerable_n": 2,
         "abstention_note": (
-                           'Both rankers return candidates for absent questions; neither '
-                           'implements answer abstention. Do not score candidate returns as '
-                           'factual claims.'
+            "Both rankers return candidates for absent questions; neither "
+            "implements answer abstention. Do not score candidate returns as "
+            "factual claims."
         ),
         "summary": summary,
         "rows": rows,

@@ -2,6 +2,7 @@
 
 import asyncio
 import re
+from contextlib import nullcontext
 from datetime import date
 
 import httpx
@@ -25,10 +26,17 @@ class GitHubSource:
         }
         if self.settings.github_token:
             headers["Authorization"] = f"Bearer {self.settings.github_token}"
-        async with httpx.AsyncClient(
-            base_url="https://api.github.com", headers=headers, timeout=20, follow_redirects=False
-        ) as owned:
-            client = self.client or owned
+        client_context = (
+            nullcontext(self.client)
+            if self.client is not None
+            else httpx.AsyncClient(
+                base_url="https://api.github.com",
+                headers=headers,
+                timeout=20,
+                follow_redirects=False,
+            )
+        )
+        async with client_context as client:
             for attempt in range(3):
                 try:
                     response = await client.get(path, params=params)
