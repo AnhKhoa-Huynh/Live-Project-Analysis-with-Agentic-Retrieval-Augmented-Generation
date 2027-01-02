@@ -1,6 +1,7 @@
 import asyncio
 import json
 import re
+from contextlib import nullcontext
 from datetime import date
 
 import httpx
@@ -68,13 +69,17 @@ class JiraSource:
         self.client = client
 
     async def request(self, path: str, params: dict) -> dict:
-        async with httpx.AsyncClient(
-            base_url=self.settings.jira_base_url.rstrip("/"),
-            auth=(self.settings.jira_email, self.settings.jira_api_token),
-            timeout=20,
-            follow_redirects=False,
-        ) as owned:
-            client = self.client or owned
+        client_context = (
+            nullcontext(self.client)
+            if self.client is not None
+            else httpx.AsyncClient(
+                base_url=self.settings.jira_base_url.rstrip("/"),
+                auth=(self.settings.jira_email, self.settings.jira_api_token),
+                timeout=20,
+                follow_redirects=False,
+            )
+        )
+        async with client_context as client:
             for attempt in range(3):
                 try:
                     response = await client.get(path, params=params)
